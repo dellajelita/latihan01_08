@@ -1,5 +1,6 @@
 # latihan01_08
 
+Proyek ini dibuat sebagai latihan dasar Flutter pada Sprint 1–4. Aplikasi digunakan untuk mempelajari pembuatan proyek Flutter, menjalankan aplikasi, mengubah tampilan, dan menggunakan Git sebagai sistem kendali versi.
 A new Flutter project.
 
 ## Getting Started
