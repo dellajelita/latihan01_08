@@ -1,6 +1,29 @@
 import 'package:flutter/material.dart';
 
 void main() {
+
+  String namaBarang = "Buku Tulis";
+  int hargaAnggota = 4500;
+  int hargaUmum = 5000;
+  int jumlahStok = 120;
+  bool tersedia = true;
+  int jumlahBeli = 3;
+  int totalAnggota = jumlahBeli * hargaAnggota;
+  int totalUmum = jumlahBeli * hargaUmum;
+  int selisih = totalUmum - totalAnggota;
+
+  print("=== KARTU DATA BARANG ===");
+  print("Nama Barang: $namaBarang");
+  print("Harga Anggota: Rp $hargaAnggota");
+  print("Harga Umum: Rp $hargaUmum");
+  print("Jumlah Stok: $jumlahStok");
+  print("Tersedia: $tersedia");
+  print("Total (anggota) 3 pcs: Rp $totalAnggota");
+  print("Selisih vs umum: Rp $selisih");
+
+  // Pemilihan tipe data penting agar data yang disimpan sesuai dengan fungsinya.
+  // Misalnya, harga menggunakan int supaya perhitungan tidak salah, sedangkan
+  // ketersediaan menggunakan bool agar hanya bernilai true atau false.
   runApp(const MyApp());
 }
 
