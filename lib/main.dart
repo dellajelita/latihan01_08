@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -6,20 +7,69 @@ void main() {
   int hargaAnggota = 4500;
   int hargaUmum = 5000;
   int jumlahStok = 120;
-  bool tersedia = true;
+  bool anggota = true;
+  String kategori = "atk";
+  bool tersedia;
+
+  final rupiah = NumberFormat.currency(
+  locale: 'id_ID',
+  symbol: 'Rp',
+  decimalDigits: 0,
+);
+  if (jumlahStok == 0) {
+    tersedia = false;
+  } else {
+    tersedia = true;
+  }
+
   int jumlahBeli = 3;
-  int totalAnggota = jumlahBeli * hargaAnggota;
-  int totalUmum = jumlahBeli * hargaUmum;
-  int selisih = totalUmum - totalAnggota;
+  // Menentukan harga berdasarkan jenis pembeli
+  int harga;
+  if (anggota) {
+    harga = hargaAnggota;
+  } else {
+    harga = hargaUmum;
+  }
+  int total = harga * jumlahBeli;
+  double potongan = 0;
+  if (total > 200000) {
+    potongan = total * 0.10;
+  } else if (total > 100000) {
+    potongan = total * 0.05;
+  } else {
+    potongan = 0;
+  }
+
+  double hargaAkhir = total - potongan;
+  String rak;
+  switch (kategori) {
+    case "atk":
+      rak = "Rak 1";
+      break;
+    case "makanan":
+      rak = "Rak 2";
+      break;
+    case "minuman":
+      rak = "Rak 3";
+      break;
+    default:
+      rak = "Rak lain";
+  }
+  // Switch lebih rapi karena hanya mengecek satu variabel.
+  // Kodenya lebih singkat dan mudah dibaca daripada banyak if/else.
 
   print("=== KARTU DATA BARANG ===");
   print("Nama Barang: $namaBarang");
-  print("Harga Anggota: Rp $hargaAnggota");
-  print("Harga Umum: Rp $hargaUmum");
-  print("Jumlah Stok: $jumlahStok");
-  print("Tersedia: $tersedia");
-  print("Total (anggota) 3 pcs: Rp $totalAnggota");
-  print("Selisih vs umum: Rp $selisih");
+  print("Kategori: $kategori");
+  print("Letak Rak: $rak");
+  print("Harga Anggota: ${rupiah.format(hargaAnggota)}");
+  print("Harga Umum: ${rupiah.format(hargaUmum)}");
+  print("Jenis Pembeli: ${anggota ? "Anggota" : "Umum"}");
+  print("Jumlah Beli: $jumlahBeli");
+  print("Stok Tersedia: $tersedia");
+  print("Total: ${rupiah.format(total)}");
+  print("Potongan: ${rupiah.format(potongan)}");
+  print("Harga Akhir: ${rupiah.format(hargaAkhir)}");
 
   // Pemilihan tipe data penting agar data yang disimpan sesuai dengan fungsinya.
   // Misalnya, harga menggunakan int supaya perhitungan tidak salah, sedangkan
