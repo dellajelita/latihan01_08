@@ -1,6 +1,5 @@
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-
 void main() {
 
   String namaBarang = "Buku Tulis";
@@ -31,8 +30,15 @@ void main() {
     harga = hargaUmum;
   }
   int total = harga * jumlahBeli;
+
+  if (total < 0) {
+    print("Error: Total belanja tidak boleh bernilai negatif.");
+    return;
+  }
   double potongan = 0;
-  if (total > 200000) {
+  if (anggota && total > 500000) {
+    potongan = total * 0.15;
+  } else if (total > 200000) {
     potongan = total * 0.10;
   } else if (total > 100000) {
     potongan = total * 0.05;
@@ -70,6 +76,34 @@ void main() {
   print("Total: ${rupiah.format(total)}");
   print("Potongan: ${rupiah.format(potongan)}");
   print("Harga Akhir: ${rupiah.format(hargaAkhir)}");
+
+  print("\n=== DAFTAR BARANG ===");
+  List<String> daftarBarang = [
+    "Buku Tulis",
+    "Pulpen",
+    "Penghapus",
+    "Roti",
+  ];
+  List<int> daftarHarga = [
+    3000,
+    2500,
+    1500,
+    5000,
+  ];
+  for (int i = 0; i < daftarBarang.length; i++) {
+    print("${i + 1}. ${daftarBarang[i]} - ${rupiah.format(daftarHarga[i])}");
+  }
+
+  print("\n--- Penjualan Buku Tulis ---");
+  int stokBuku = 3;
+  while (stokBuku > 0) {
+    stokBuku--;
+    print("Terjual 1, sisa stok: $stokBuku");
+  }
+  // Jika kondisi while salah, program bisa terus berjalan sehingga barang
+  // terjual melebihi stok yang tersedia dan stok menjadi negatif.
+  // Agar hal itu tidak terjadi, gunakan kondisi while (stokBuku > 0)
+  // supaya penjualan berhenti tepat saat stok habis.
 
   // Pemilihan tipe data penting agar data yang disimpan sesuai dengan fungsinya.
   // Misalnya, harga menggunakan int supaya perhitungan tidak salah, sedangkan
