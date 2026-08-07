@@ -1,5 +1,12 @@
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
+
+double hitungTotal(int jumlah, double harga) {
+  return jumlah * harga;
+}
+double hitungHargaAkhir(double total, double persenPotongan) {
+  return total - (total * persenPotongan / 100);
+}
 void main() {
 
   String namaBarang = "Buku Tulis";
@@ -29,24 +36,25 @@ void main() {
   } else {
     harga = hargaUmum;
   }
-  int total = harga * jumlahBeli;
+  double total = hitungTotal(jumlahBeli, harga.toDouble());
 
   if (total < 0) {
     print("Error: Total belanja tidak boleh bernilai negatif.");
     return;
   }
-  double potongan = 0;
+  double persenPotongan = 0;
   if (anggota && total > 500000) {
-    potongan = total * 0.15;
+    persenPotongan = 15;
   } else if (total > 200000) {
-    potongan = total * 0.10;
+    persenPotongan = 10;
   } else if (total > 100000) {
-    potongan = total * 0.05;
+    persenPotongan = 5;
   } else {
-    potongan = 0;
+    persenPotongan = 0;
   }
 
-  double hargaAkhir = total - potongan;
+double potongan = total * persenPotongan / 100;
+double hargaAkhir = hitungHargaAkhir(total, persenPotongan);
   String rak;
   switch (kategori) {
     case "atk":
@@ -94,6 +102,26 @@ void main() {
     print("${i + 1}. ${daftarBarang[i]} - ${rupiah.format(daftarHarga[i])}");
   }
 
+  List<int> daftarStok = [
+  40,
+  3,
+  2,
+  15,
+  ];
+  int totalNilaiStok = 0;
+  for (int i = 0; i < daftarBarang.length; i++) {
+    totalNilaiStok += daftarHarga[i] * daftarStok[i];
+  }
+  print("\n=== TOTAL NILAI STOK ===");
+  print("Total nilai seluruh stok: ${rupiah.format(totalNilaiStok)}");
+
+  print("\n=== STOK MENIPIS ===");
+  for (int i = 0; i < daftarBarang.length; i++) {
+    if (daftarStok[i] < 5) {
+      print("${daftarBarang[i]} - Sisa stok: ${daftarStok[i]}");
+    }
+  }
+
   print("\n--- Penjualan Buku Tulis ---");
   int stokBuku = 3;
   while (stokBuku > 0) {
@@ -108,6 +136,12 @@ void main() {
   // Pemilihan tipe data penting agar data yang disimpan sesuai dengan fungsinya.
   // Misalnya, harga menggunakan int supaya perhitungan tidak salah, sedangkan
   // ketersediaan menggunakan bool agar hanya bernilai true atau false.
+
+  // Dengan memecah program menjadi fungsi, kode menjadi lebih rapi dan mudah dirawat.
+  // Jika aturan potongan berubah, cukup mengubah fungsi hitungHargaAkhir()
+  // atau logika penentuan persenPotongan di satu tempat saja.
+  // Bagian program yang lain tidak perlu diubah sehingga lebih mudah diperbarui
+  // dan mengurangi risiko kesalahan.
   runApp(const MyApp());
 }
 
