@@ -39,6 +39,9 @@ class Barang {
     print("Harga: Rp$harga");
     print("Stok: $stok");
   }
+  double nilaiStok() {
+  return harga * stok;
+}
 }
 
 void main() {
