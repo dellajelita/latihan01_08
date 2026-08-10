@@ -33,7 +33,6 @@ class Barang {
   Barang(this.nama, this.harga, this.stok);
 
   void tampilkan() {
-    
     print("=== KARTU BARANG ===");
     print("Nama: $nama");
     print("Harga: Rp$harga");
@@ -46,6 +45,11 @@ class Barang {
     return diminta <= stok;
   }
 }
+class Pembeli {
+  String nama;
+  bool statusAnggota;
+  Pembeli(this.nama, this.statusAnggota);
+}
 
 void main() {
 
@@ -54,6 +58,7 @@ void main() {
   int hargaUmum = 5000;
   int jumlahStok = 120;
   bool anggota = true;
+  Pembeli pembeli = Pembeli("Della", anggota);
   String kategori = "atk";
   bool tersedia;
 
@@ -119,6 +124,8 @@ double hargaAkhir = bayarAkhir(
   print("Nama Barang: $namaBarang");
   print("Kategori: $kategori");
   print("Letak Rak: $rak");
+  print("Nama Pembeli: ${pembeli.nama}");
+  print("Status Anggota: ${pembeli.statusAnggota}");
   print("Harga Anggota: ${rupiah.format(hargaAnggota)}");
   print("Harga Umum: ${rupiah.format(hargaUmum)}");
   print("Jenis Pembeli: ${anggota ? "Anggota" : "Umum"}");
