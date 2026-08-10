@@ -42,6 +42,9 @@ class Barang {
   double nilaiStok() {
   return harga * stok;
 }
+  bool bisaDijual(int diminta) {
+    return diminta <= stok;
+  }
 }
 
 void main() {
@@ -189,6 +192,8 @@ double hargaAkhir = bayarAkhir(
   ];
   for (Barang barang in daftarBarangObjek) {
   barang.tampilkan();
+  print("Nilai stok: ${rupiah.format(barang.nilaiStok())}");
+  print("Bisa dijual 2 pcs: ${barang.bisaDijual(2)}");
 }
 
 // Dibandingkan Sprint 3 yang menggunakan beberapa List terpisah,
