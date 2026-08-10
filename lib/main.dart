@@ -26,12 +26,14 @@ double hitungHarga(bool anggota, double hAnggota, double hUmum) {
   double total = hitungTotal(jumlah, harga);
   return hitungHargaAkhir(total, persenPotongan);
 }
-  class Barang {
+class Barang {
   String nama;
   double harga;
   int stok;
   Barang(this.nama, this.harga, this.stok);
+
   void tampilkan() {
+    
     print("=== KARTU BARANG ===");
     print("Nama: $nama");
     print("Harga: Rp$harga");
@@ -137,10 +139,10 @@ double hargaAkhir = bayarAkhir(
     print("${i + 1}. ${daftarBarang[i]} - ${rupiah.format(daftarHarga[i])}");
   }
   List<int> daftarStok = [
-  40,
-  3,
-  2,
-  15,
+    40,
+    3,
+    2,
+    15,
   ];
   int totalNilaiStok = 0;
   for (int i = 0; i < daftarBarang.length; i++) {
@@ -177,13 +179,18 @@ double hargaAkhir = bayarAkhir(
   // Bagian program yang lain tidak perlu diubah sehingga lebih mudah diperbarui
   // dan mengurangi risiko kesalahan.
 
-  Barang bukuTulis = Barang("Buku Tulis", 3000, 40);
-  Barang pulpen = Barang("Pulpen", 2500, 3);
-  Barang roti = Barang("Roti", 5000, 15);
+  List<Barang> daftarBarangObjek = [
+  Barang("Buku Tulis", 3000, 40),
+  Barang("Pulpen", 2500, 3),
+  Barang("Roti", 5000, 15),
+  ];
+  for (Barang barang in daftarBarangObjek) {
+  barang.tampilkan();
+}
 
-  bukuTulis.tampilkan();
-  pulpen.tampilkan();
-  roti.tampilkan();
+// Dibandingkan Sprint 3 yang menggunakan beberapa List terpisah,
+// List<Barang> lebih rapi karena nama, harga, dan stok menjadi satu objek.
+// Jika barang bertambah, cukup menambahkan objek Barang baru ke dalam List.
 
   runApp(const MyApp());
 }
