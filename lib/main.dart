@@ -7,6 +7,38 @@ double hitungTotal(int jumlah, double harga) {
 double hitungHargaAkhir(double total, double persenPotongan) {
   return total - (total * persenPotongan / 100);
 }
+double hitungHarga(bool anggota, double hAnggota, double hUmum) {
+  if (anggota) {
+    return hAnggota;
+  } else {
+    return hUmum;
+  }
+}
+  // Penentuan harga dibuat dalam fungsi agar tidak perlu menulis kode yang sama berulang.
+  // Jika aturan harga berubah, cukup mengubah fungsi hitungHarga() saja.
+  // Dengan begitu risiko kesalahan pada bagian lain menjadi lebih kecil.
+
+  double bayarAkhir(
+  int jumlah,
+  double harga,
+  double persenPotongan,
+) {
+  double total = hitungTotal(jumlah, harga);
+  return hitungHargaAkhir(total, persenPotongan);
+}
+  class Barang {
+  String nama;
+  double harga;
+  int stok;
+  Barang(this.nama, this.harga, this.stok);
+  void tampilkan() {
+    print("=== KARTU BARANG ===");
+    print("Nama: $nama");
+    print("Harga: Rp$harga");
+    print("Stok: $stok");
+  }
+}
+
 void main() {
 
   String namaBarang = "Buku Tulis";
@@ -30,13 +62,12 @@ void main() {
 
   int jumlahBeli = 3;
   // Menentukan harga berdasarkan jenis pembeli
-  int harga;
-  if (anggota) {
-    harga = hargaAnggota;
-  } else {
-    harga = hargaUmum;
-  }
-  double total = hitungTotal(jumlahBeli, harga.toDouble());
+  double harga = hitungHarga(
+  anggota,
+  hargaAnggota.toDouble(),
+  hargaUmum.toDouble(),
+  );
+  double total = hitungTotal(jumlahBeli, harga);
 
   if (total < 0) {
     print("Error: Total belanja tidak boleh bernilai negatif.");
@@ -54,7 +85,11 @@ void main() {
   }
 
 double potongan = total * persenPotongan / 100;
-double hargaAkhir = hitungHargaAkhir(total, persenPotongan);
+double hargaAkhir = bayarAkhir(
+  jumlahBeli,
+  harga,
+  persenPotongan,
+);
   String rak;
   switch (kategori) {
     case "atk":
@@ -101,7 +136,6 @@ double hargaAkhir = hitungHargaAkhir(total, persenPotongan);
   for (int i = 0; i < daftarBarang.length; i++) {
     print("${i + 1}. ${daftarBarang[i]} - ${rupiah.format(daftarHarga[i])}");
   }
-
   List<int> daftarStok = [
   40,
   3,
@@ -120,8 +154,8 @@ double hargaAkhir = hitungHargaAkhir(total, persenPotongan);
     if (daftarStok[i] < 5) {
       print("${daftarBarang[i]} - Sisa stok: ${daftarStok[i]}");
     }
-  }
 
+  }
   print("\n--- Penjualan Buku Tulis ---");
   int stokBuku = 3;
   while (stokBuku > 0) {
@@ -142,6 +176,15 @@ double hargaAkhir = hitungHargaAkhir(total, persenPotongan);
   // atau logika penentuan persenPotongan di satu tempat saja.
   // Bagian program yang lain tidak perlu diubah sehingga lebih mudah diperbarui
   // dan mengurangi risiko kesalahan.
+
+  Barang bukuTulis = Barang("Buku Tulis", 3000, 40);
+  Barang pulpen = Barang("Pulpen", 2500, 3);
+  Barang roti = Barang("Roti", 5000, 15);
+
+  bukuTulis.tampilkan();
+  pulpen.tampilkan();
+  roti.tampilkan();
+
   runApp(const MyApp());
 }
 
