@@ -192,6 +192,10 @@ double hargaAkhir = bayarAkhir(
 // List<Barang> lebih rapi karena nama, harga, dan stok menjadi satu objek.
 // Jika barang bertambah, cukup menambahkan objek Barang baru ke dalam List.
 
+// Memodelkan barang sebagai objek membuat data lebih rapi dan mudah dikelola.
+// Jika sistem koperasi dikembangkan, data barang dan fitur baru bisa ditambahkan
+// ke dalam class Barang sehingga program lebih mudah dikembangkan.
+
   runApp(const MyApp());
 }
 
