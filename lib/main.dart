@@ -29,8 +29,11 @@ double hitungHarga(bool anggota, double hAnggota, double hUmum) {
 class Barang {
   String nama;
   double harga;
-  int stok;
-  Barang(this.nama, this.harga, this.stok);
+  int _stok;
+
+  Barang(this.nama, this.harga, this._stok);
+
+  int get stok => _stok;
 
   void tampilkan() {
     print("=== KARTU BARANG ===");
@@ -38,17 +41,36 @@ class Barang {
     print("Harga: Rp$harga");
     print("Stok: $stok");
   }
+
   double nilaiStok() {
-  return harga * stok;
-}
+    return harga * _stok;
+  }
   bool bisaDijual(int diminta) {
-    return diminta <= stok;
+    return diminta <= _stok;
+  }
+  bool jual(int n) {
+    if (n > 0 && n <= _stok) {
+      _stok -= n;
+      return true;
+    }
+    return false;
   }
 }
 class Pembeli {
   String nama;
   bool statusAnggota;
   Pembeli(this.nama, this.statusAnggota);
+}
+
+class BarangPromo extends Barang {
+  double diskon;
+
+  BarangPromo(String nama, double harga, int stok, this.diskon)
+      : super(nama, harga, stok);
+
+  double hargaPromo() {
+    return harga - (harga * diskon / 100);
+  }
 }
 
 void main() {
@@ -198,10 +220,27 @@ double hargaAkhir = bayarAkhir(
   Barang("Roti", 5000, 15),
   ];
   for (Barang barang in daftarBarangObjek) {
+  print("");
   barang.tampilkan();
   print("Nilai stok: ${rupiah.format(barang.nilaiStok())}");
   print("Bisa dijual 2 pcs: ${barang.bisaDijual(2)}");
 }
+  print("");
+  print("=== UJI PENJUALAN ===");
+
+  Barang bukuTulis = daftarBarangObjek[0];
+
+  print("Stok awal: ${bukuTulis.stok}");
+  print("Jual 3 pcs: ${bukuTulis.jual(3)}");
+  print("Stok setelah dijual: ${bukuTulis.stok}");
+  print("Jual 50 pcs: ${bukuTulis.jual(50)}");
+  print("Stok setelah percobaan: ${bukuTulis.stok}");
+
+  BarangPromo promo = BarangPromo("Buku Tulis Promo", 3000, 10, 20);
+  print ("");
+  print("=== BARANG PROMO ===");
+  promo.tampilkan();
+  print("Harga Promo: Rp${promo.hargaPromo()}");
 
 // Dibandingkan Sprint 3 yang menggunakan beberapa List terpisah,
 // List<Barang> lebih rapi karena nama, harga, dan stok menjadi satu objek.
@@ -210,6 +249,10 @@ double hargaAkhir = bayarAkhir(
 // Memodelkan barang sebagai objek membuat data lebih rapi dan mudah dikelola.
 // Jika sistem koperasi dikembangkan, data barang dan fitur baru bisa ditambahkan
 // ke dalam class Barang sehingga program lebih mudah dikembangkan.
+
+// Melindungi _stok penting agar jumlah stok tidak dapat diubah sembarangan.
+// Dengan begitu, data stok tetap akurat dan perubahan stok hanya dilakukan
+// melalui proses penjualan yang sudah ditentukan.
 
   runApp(const MyApp());
 }
