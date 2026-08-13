@@ -71,6 +71,30 @@ class BarangPromo extends Barang {
   double hargaPromo() {
     return harga - (harga * diskon / 100);
   }
+
+  @override
+  void tampilkan() {
+    print("=== PROMO ===");
+    print("Nama: $nama");
+    print("Harga Coret: Rp$harga");
+    print("Harga Promo: Rp${hargaPromo()}");
+    print("Stok: $stok");
+  }
+}
+
+class BarangGrosir extends Barang {
+  int minimalBeli;
+
+  BarangGrosir(
+    String nama,
+    double harga,
+    int stok,
+    this.minimalBeli,
+  ) : super(nama, harga, stok);
+
+  double hargaGrosir() {
+    return harga * 0.9;
+  }
 }
 
 void main() {
@@ -229,6 +253,31 @@ double hargaAkhir = bayarAkhir(
   print("=== UJI PENJUALAN ===");
 
   Barang bukuTulis = daftarBarangObjek[0];
+  void prosesBeli(String inputJumlah) {
+    try {
+      int jumlah = int.parse(inputJumlah);
+
+      if (bukuTulis.jual(jumlah)) {
+        print("Penjualan $jumlah pcs berhasil.");
+        print("Sisa stok: ${bukuTulis.stok}");
+      } else {
+        print("Stok tidak cukup atau jumlah beli tidak valid.");
+      }
+    } catch (e) {
+      print("Input jumlah beli tidak valid. Silakan masukkan angka.");
+    } finally {
+      print("Transaksi dicatat di log");
+    }
+  }
+
+  print("");
+  print("=== PROSES BELI ===");
+  prosesBeli("2");
+  prosesBeli("dua");
+
+  // Penanganan error membuat program tetap berjalan saat terjadi salah input.
+  // Petugas tidak perlu khawatir transaksi langsung berhenti atau data hilang.
+  // Hal ini membuat sistem lebih aman dan meningkatkan kepercayaan pengurus.
 
   print("Stok awal: ${bukuTulis.stok}");
   print("Jual 3 pcs: ${bukuTulis.jual(3)}");
@@ -236,12 +285,22 @@ double hargaAkhir = bayarAkhir(
   print("Jual 50 pcs: ${bukuTulis.jual(50)}");
   print("Stok setelah percobaan: ${bukuTulis.stok}");
 
+  print("");
+  print("=== UJI SERANGAN ===");
+  bukuTulis._stok = 100;
+
   BarangPromo promo = BarangPromo("Buku Tulis Promo", 3000, 10, 20);
   print ("");
-  print("=== BARANG PROMO ===");
   promo.tampilkan();
-  print("Harga Promo: Rp${promo.hargaPromo()}");
 
+  BarangGrosir grosir = BarangGrosir("Buku Tulis Grosir", 3000, 50, 10);
+
+  print("");
+  print("=== BARANG GROSIR ===");
+  grosir.tampilkan();
+  print("Minimal beli: ${grosir.minimalBeli}");
+  print("Harga Grosir: Rp${grosir.hargaGrosir()}");
+  
 // Dibandingkan Sprint 3 yang menggunakan beberapa List terpisah,
 // List<Barang> lebih rapi karena nama, harga, dan stok menjadi satu objek.
 // Jika barang bertambah, cukup menambahkan objek Barang baru ke dalam List.
