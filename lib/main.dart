@@ -59,7 +59,15 @@ class Barang {
 class Pembeli {
   String nama;
   bool statusAnggota;
+  int poin = 0;
+
   Pembeli(this.nama, this.statusAnggota);
+
+  void tambahPoin() {
+    if (statusAnggota) {
+      poin++;
+    }
+  }
 }
 
 class BarangPromo extends Barang {
@@ -96,16 +104,31 @@ class BarangGrosir extends Barang {
     return harga * 0.9;
   }
 }
-
   Future<void> muatLaporan() async {
   print("Menyiapkan laporan...");
-  await Future.delayed(Duration(seconds: 1));
-  print("Laporan siap!");
+
+  try {
+    await Future.delayed(Duration(seconds: 1));
+
+    throw Exception("Laporan gagal dimuat");
+  } catch (e) {
+    print("Gagal memuat laporan, silakan coba lagi.");
+  }
 }
+
+  // Lima konsep TP 12.2 digunakan bersama dalam program koperasi sekolah.
+  // Tipe data dan variabel digunakan untuk menyimpan data barang, harga, stok,
+  // dan status anggota. Percabangan digunakan untuk menentukan harga, diskon,
+  // dan kondisi transaksi. Perulangan digunakan untuk mengolah daftar barang
+  // dan mengecek stok. Fungsi digunakan untuk menghitung total dan harga akhir
+  // serta menentukan harga berdasarkan status anggota. Objek dan kelas digunakan
+  // untuk mengatur data barang dan pembeli agar lebih mudah dikelola.
+  // Kelima konsep tersebut saling melengkapi sehingga proses transaksi koperasi
+  // dapat berjalan sesuai aturan dan program menjadi lebih teratur.
 
 Future<void> main() async {
   await muatLaporan();
-
+  
   String namaBarang = "Buku Tulis";
   int hargaAnggota = 4500;
   int hargaUmum = 5000;
@@ -266,10 +289,14 @@ double hargaAkhir = bayarAkhir(
 
     if (jumlah > bukuTulis.stok) {
       print("Jumlah beli melebihi stok. Stok tersedia: ${bukuTulis.stok}");
-    } else if (bukuTulis.jual(jumlah)) {
-      print("Penjualan $jumlah pcs berhasil.");
-      print("Sisa stok: ${bukuTulis.stok}");
-    }
+    } 
+     else if (bukuTulis.jual(jumlah)) {
+        print("Penjualan $jumlah pcs berhasil.");
+        print("Sisa stok: ${bukuTulis.stok}");
+
+        pembeli.tambahPoin();
+        print("Poin anggota: ${pembeli.poin}");
+  }
   } catch (e) {
     print('"$inputJumlah" bukan angka, silakan masukkan angka.');
   } finally {
