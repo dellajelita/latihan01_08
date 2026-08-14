@@ -97,7 +97,14 @@ class BarangGrosir extends Barang {
   }
 }
 
-void main() {
+  Future<void> muatLaporan() async {
+  print("Menyiapkan laporan...");
+  await Future.delayed(Duration(seconds: 1));
+  print("Laporan siap!");
+}
+
+Future<void> main() async {
+  await muatLaporan();
 
   String namaBarang = "Buku Tulis";
   int hargaAnggota = 4500;
@@ -254,26 +261,27 @@ double hargaAkhir = bayarAkhir(
 
   Barang bukuTulis = daftarBarangObjek[0];
   void prosesBeli(String inputJumlah) {
-    try {
-      int jumlah = int.parse(inputJumlah);
+  try {
+    int jumlah = int.parse(inputJumlah);
 
-      if (bukuTulis.jual(jumlah)) {
-        print("Penjualan $jumlah pcs berhasil.");
-        print("Sisa stok: ${bukuTulis.stok}");
-      } else {
-        print("Stok tidak cukup atau jumlah beli tidak valid.");
-      }
-    } catch (e) {
-      print("Input jumlah beli tidak valid. Silakan masukkan angka.");
-    } finally {
-      print("Transaksi dicatat di log");
+    if (jumlah > bukuTulis.stok) {
+      print("Jumlah beli melebihi stok. Stok tersedia: ${bukuTulis.stok}");
+    } else if (bukuTulis.jual(jumlah)) {
+      print("Penjualan $jumlah pcs berhasil.");
+      print("Sisa stok: ${bukuTulis.stok}");
     }
+  } catch (e) {
+    print('"$inputJumlah" bukan angka, silakan masukkan angka.');
+  } finally {
+    print("Transaksi dicatat di log");
   }
+}
 
   print("");
   print("=== PROSES BELI ===");
   prosesBeli("2");
   prosesBeli("dua");
+  prosesBeli("50");
 
   // Penanganan error membuat program tetap berjalan saat terjadi salah input.
   // Petugas tidak perlu khawatir transaksi langsung berhenti atau data hilang.
